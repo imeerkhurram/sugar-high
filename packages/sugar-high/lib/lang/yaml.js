@@ -1,4 +1,5 @@
 // @ts-check
+import { literal } from '../presets/strings.js'
 import { onCommentEnd, onCommentStart } from '../presets/hash-comment-base.js'
 
 export const keywords = new Set([
@@ -13,3 +14,6 @@ export const keys = ':'
 export const word = /[\p{L}\p{N}_$]+(?:-[\p{L}\p{N}_$]+){1,15}(?=[^\S\r\n]*:(?:\s|$))|[\p{L}\p{N}_$]+(?:'[\p{L}\p{N}_$]*)*/uy
 
 export { onCommentEnd, onCommentStart }
+
+// Single-quoted scalars have no escapes. Quoted keys still go through the default strings.
+export const onLiteral = literal("'", /'[^']*'(?![^\S\r\n]*:)/)
